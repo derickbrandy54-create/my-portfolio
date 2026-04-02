@@ -1,0 +1,193 @@
+/* === 1. RESET & BOX-SIZING === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* === 2. IRON CORE THEME VARIABLES === */
+:root {
+  --clr-bg:        #1a1a1a;  /* Dark Graphite */
+  --clr-surface:   #242424;  /* Brushed Steel */
+  --clr-primary:   #ff5e00;  /* Industrial Orange (Caution) */
+  --clr-text:      #e0e0e0;  /* Cold Silver */
+  --clr-muted:     #888888;  /* Weathered Iron */
+  --clr-border:    #333333;  /* Structural Beams */
+  --radius:        2px;      /* Brutalist, near-sharp corners */
+  --shadow:        4px 4px 0px rgba(0, 0, 0, 0.5);
+  --max-width:     1100px;
+  --font-main:     'Roboto Mono', 'Courier New', monospace;
+}
+
+/* === 3. BASE TYPOGRAPHY === */
+body {
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), 
+                    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 20px 20px; /* Engineering Grid background */
+}
+
+h1, h2, h3 { 
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); color: #fff; }
+h2 { 
+  font-size: 1.2rem; 
+  background: var(--clr-border); 
+  padding: 5px 15px; 
+  display: inline-block; 
+  color: var(--clr-primary);
+  margin-bottom: 2rem;
+  border-left: 5px solid var(--clr-primary);
+}
+
+a { color: var(--clr-primary); text-decoration: none; }
+
+/* === 4. LAYOUT CONTAINER === */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* === 6. HEADER + NAVIGATION === */
+header {
+  background: #000;
+  padding: 1rem 0;
+  border-bottom: 3px solid var(--clr-primary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-size: 1.2rem;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 5px 10px;
+}
+nav ul { list-style: none; display: flex; gap: 1.5rem; }
+nav a {
+  color: var(--clr-muted);
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+nav a:hover, nav a.active { color: var(--clr-primary); }
+
+/* === 7. HERO SECTION === */
+.hero {
+  padding: 8rem 0;
+  border-bottom: 1px solid var(--clr-border);
+}
+.hero .tagline {
+  background: var(--clr-primary);
+  color: #000;
+  padding: 2px 8px;
+  font-weight: 900;
+  font-size: 0.8rem;
+}
+.hero p {
+  color: var(--clr-muted);
+  border-left: 2px solid var(--clr-border);
+  padding-left: 20px;
+  margin: 2rem 0;
+}
+
+/* === 8. BUTTONS === */
+.btn {
+  padding: 1rem 2rem;
+  background: var(--clr-primary);
+  color: #000;
+  font-weight: 900;
+  text-transform: uppercase;
+  border: none;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: 0.1s;
+}
+.btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--clr-text);
+  color: var(--clr-text);
+}
+
+/* === 9. PROJECT CARDS === */
+.projects-section { padding: 4rem 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: "REF: " attr(data-id); /* You can add data-id to your HTML articles */
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.6rem;
+  color: var(--clr-border);
+}
+.card-tag { color: var(--clr-primary); font-size: 0.7rem; font-weight: bold; }
+.card h3 { margin: 10px 0; color: #fff; }
+
+/* === 10. ABOUT PAGE === */
+.about-section { padding: 4rem 0; }
+.profile-img { 
+  border: 1px solid var(--clr-primary);
+  padding: 5px;
+  background: var(--clr-bg);
+  filter: grayscale(1);
+}
+.skills-list li { 
+  padding: 8px; 
+  background: #222; 
+  margin-bottom: 5px; 
+  border: 1px solid var(--clr-border);
+}
+
+table { width: 100%; margin-top: 2rem; border: 1px solid var(--clr-border); }
+th { background: #111; color: var(--clr-primary); padding: 12px; text-align: left; border: 1px solid var(--clr-border); }
+td { padding: 12px; border: 1px solid var(--clr-border); }
+
+/* === 11. CONTACT FORM === */
+.contact-form {
+  background: #111;
+  padding: 3rem;
+  border: 2px solid var(--clr-border);
+}
+input, select, textarea {
+  background: #1a1a1a;
+  border: 1px solid var(--clr-border);
+  color: var(--clr-primary);
+  padding: 1rem;
+  font-family: inherit;
+}
+input:focus { border-color: var(--clr-primary); outline: none; }
+
+/* === 12. FOOTER === */
+footer {
+  padding: 3rem 0;
+  background: #000;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--clr-muted);
+}
+
+/* === 13. RESPONSIVE === */
+@media (min-width: 768px) {
+  .about-grid { display: grid; grid-template-columns: 280px 1fr; gap: 4rem; }
+}
+@media (max-width: 600px) {
+  header .container { flex-direction: column; gap: 1rem; }
+  .btn { width: 100%; text-align: center; }
+}

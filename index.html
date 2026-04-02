@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Derick Wandama — Computing student at Jomo Kenyatta University of Agriculture and Technology">
+  <title>Derick Wandama | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Basic styling to ensure the structure looks good if your CSS file is still being set up */
+    :root { --accent-color: #2c3e50; --btn-bg: #34495e; }
+    body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    header { background: #fff; border-bottom: 1px solid #eee; padding: 1rem 0; }
+    header .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: bold; text-decoration: none; color: var(--accent-color); font-size: 1.5rem; }
+    nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+    nav a { text-decoration: none; color: #555; }
+    nav a.active { color: var(--accent-color); font-weight: bold; }
+    .hero { padding: 80px 0; background: #f9f9f9; text-align: center; }
+    .accent { color: var(--accent-color); }
+    .tagline { font-size: 1.2rem; color: #666; margin-bottom: 10px; }
+    .hero-btns { margin-top: 30px; display: flex; gap: 15px; justify-content: center; }
+    .btn { padding: 12px 24px; text-decoration: none; border-radius: 5px; background: var(--btn-bg); color: white; }
+    .btn-outline { background: transparent; border: 1px solid var(--btn-bg); color: var(--btn-bg); }
+    footer { text-align: center; padding: 40px 0; border-top: 1px solid #eee; margin-top: 40px; }
+    .skip-link { position: absolute; top: -40px; left: 0; background: #000; color: #fff; padding: 8px; z-index: 100; }
+    .skip-link:focus { top: 0; }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">Derick Wandama</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Hi, I'm <span class="accent">Derick Wandama</span></h1>
+        <p class="tagline">Computing Student · ICS 2215 · Jomo Kenyatta University of Agriculture and Technology</p>
+        <p>Passionate about networking, web development, and emerging technology. 
+           I specialize in creating efficient digital solutions and IoT systems, 
+           such as the Smart Poultry Monitoring System (SPMS).</p>
+        <div class="hero-btns">
+          <a href="projects.html" class="btn">View My Projects</a>
+          <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Derick Wandama — ICS 2215, Dept. of Computing</p>
+      <p><small>Agribusiness Management and Entrepreneurship Development</small></p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

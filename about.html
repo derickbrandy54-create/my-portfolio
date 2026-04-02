@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Derick Wandama — Computing student at Jomo Kenyatta University of Agriculture and Technology">
+  <title>About | Derick Wandama</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Basic layout styling for the About Grid */
+    .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding: 60px 20px; align-items: start; }
+    .profile-img { width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .role { color: #666; font-style: italic; }
+    .skills-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #eee; }
+    th { background-color: #f8f9fa; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">Derick Wandama</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="about-section">
+      <div class="container about-grid">
+
+        <aside>
+          <img src="images/profile.jpg" 
+               alt="Derick Wandama — profile photo" 
+               class="profile-img">
+          <h3>Derick Wandama</h3>
+          <p class="role">Computing Student, Year 2</p>
+        </aside>
+
+        <div>
+          <h2>About Me</h2>
+          <p>I am a focused IT student at JKUAT with a strong passion for digital innovation and problem-solving. My goal is to master software development, networking, and cybersecurity to create efficient digital solutions that address real-world challenges.</p>
+          <p>Beyond my technical studies, I am interested in agribusiness management and exploring how technology can optimize agricultural enterprises.</p>
+
+          <h3>Technical Skills</h3>
+          <ul class="skills-list">
+            <li>Computer Networking (OSI, TCP/IP, CCNA In-Progress)</li>
+            <li>Full-Stack Development (HTML5, CSS3, JavaScript)</li>
+            <li>Python & Java Programming</li>
+            <li>Database Management (SQL, MongoDB)</li>
+            <li>IoT Development (Raspberry Pi & Sensors)</li>
+            <li>Microsoft Azure Fundamentals</li>
+          </ul>
+
+          <h3>Education</h3>
+          <table>
+            <thead>
+              <tr><th>Qualification</th><th>Institution</th><th>Year</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>BSc Agribusiness Management (Computing Focus)</td>
+                <td>Jomo Kenyatta University of Agriculture and Technology</td>
+                <td>2023–Present</td>
+              </tr>
+              <tr>
+                <td>KCSE</td>
+                <td>Secondary School</td>
+                <td>2022</td>
+              </tr>
+              <tr>
+                <td>IT Support Professional Certificate</td>
+                <td>Google (Coursera)</td>
+                <td>2024</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Derick Wandama — ICS 2215, Dept. of Computing</p>
+    </div>
+  </footer>
+  
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
